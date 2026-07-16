@@ -1,0 +1,27 @@
+# macOS
+.DS_Store
+
+# Xcode user state and build products
+DerivedData/
+build/
+*.xcuserstate
+xcuserdata/
+
+# Swift Package Manager
+.build/
+.swiftpm/
+
+# Node
+node_modules/
+backend/dist/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+GoogleService-Info.plist
+*.p12
+*.mobileprovision
+*.pem
+*.key
+

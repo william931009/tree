@@ -1,0 +1,77 @@
+openapi: 3.1.0
+info:
+  title: Shikiju API
+  version: 0.1.0
+servers:
+  - url: https://api.example.com/v1
+paths:
+  /places:
+    get:
+      summary: List nearby life touchpoints
+      parameters:
+        - in: query
+          name: lat
+          schema: { type: number }
+        - in: query
+          name: lng
+          schema: { type: number }
+      responses:
+        '200': { description: OK }
+  /warm-ai/draft:
+    post:
+      summary: Generate a user-editable warm message draft
+      responses:
+        '200': { description: Draft and continuation suggestions }
+  /circles:
+    get:
+      summary: List current user's circles
+      responses:
+        '200': { description: OK }
+  /circles/{circleId}/posts:
+    get:
+      summary: Circle feed
+      parameters:
+        - in: path
+          name: circleId
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200': { description: OK }
+    post:
+      summary: Create a post
+      responses:
+        '201': { description: Created }
+  /posts/{postId}/report:
+    post:
+      summary: Report user-generated content
+      responses:
+        '201': { description: Report created }
+  /users/{userId}/block:
+    post:
+      summary: Block a user
+      responses:
+        '204': { description: Blocked }
+  /memories:
+    get:
+      summary: List memories
+      responses:
+        '200': { description: OK }
+    post:
+      summary: Create memory card
+      responses:
+        '201': { description: Created }
+  /tree/summary:
+    get:
+      summary: Return leaf, flower, fruit and annual ring metrics
+      responses:
+        '200': { description: OK }
+  /tasks:
+    get:
+      summary: List personal, circle and community tasks
+      responses:
+        '200': { description: OK }
+  /account:
+    delete:
+      summary: Delete account and schedule data erasure
+      responses:
+        '202': { description: Deletion scheduled }
